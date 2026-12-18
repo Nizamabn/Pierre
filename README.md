@@ -24,11 +24,6 @@ python models/pierre_models.py   # tests de cohérence
 python models/build_data.py      # régénère docs/data.json
 ```
 
-## Mettre en ligne avec GitHub Pages
-1. Créez un dépôt public sur GitHub, par exemple `pierre-immo`, et envoyez-y tout le dossier.
-2. Dans **Settings → Pages**, choisissez **Deploy from a branch**, la branche `main` et le dossier `/docs`.
-3. Le site est en ligne à `https://<votre-identifiant>.github.io/pierre-immo/` au bout d'une à deux minutes.
-
 ## Sources
 - DVF, statistiques mensuelles (Etalab).
 - Carte des loyers 2025 : « Estimations ANIL, à partir des données du Groupe SeLoger et de leboncoin ».
