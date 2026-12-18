@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pierre — prix, loyers et rendements de l'immobilier français</title>
+<meta name="description" content="Outil de comparaison des investissements immobiliers en France, à partir de données publiques : prix DVF, loyers ANIL, indice Notaires-Insee, taux, foncières cotées et DPE.">
+<meta name="theme-color" content="#101317">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261217184323">
+</head>
+<body>
+
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l5-3v14M8 21V4l8 4v13M16 21v-9l5 2v7M2 21h20"/></svg>Pierre</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-i18n="menu">Menu</button>
+    <ul id="menu">
+      <li><a href="#marche" data-i18n="nav1">Marché</a></li>
+      <li><a href="#villes" data-i18n="nav2">Villes</a></li>
+      <li><a href="#simulateur" data-i18n="nav3">Simulateur</a></li>
+      <li><a href="#comparer" data-i18n="nav4">Comparer</a></li>
+      <li><a href="#siic" data-i18n="nav7">SIIC</a></li>
+      <li><a href="#esg" data-i18n="nav5">DPE</a></li>
+      <li><a href="#methode" data-i18n="nav6">Méthode</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" id="lfr" aria-pressed="true">FR</button>
+      <button type="button" id="len" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ACCUEIL -->
+<header class="hero" id="top">
+  <canvas id="ilot" data-i18n-aria="ilot_a" role="img" aria-label="Maquette en métal d'un îlot urbain : immeuble haussmannien, tour de bureaux, entrepôt logistique et maison"></canvas>
+  <svg id="cotes" aria-hidden="true"></svg>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1 data-i18n="h_t">Prix, loyers et rendements de l'immobilier français</h1>
+      <p class="lead" data-i18n="h_l">Prix de vente, loyers, taux, foncières cotées et étiquettes énergétiques, réunis dans un même outil de comparaison. Uniquement des données publiques.</p>
+      <div class="actions">
+        <a class="btn prime" href="#simulateur"><span class="ic" data-ic="calc"></span><span data-i18n="h_b1">Ouvrir le simulateur</span></a>
+        <a class="btn" href="#villes"><span class="ic" data-ic="pin"></span><span data-i18n="h_b2">Explorer les villes</span></a>
+      </div>
+    </div>
+    <ul class="facts" id="facts"></ul>
+    <div class="plaque">
+      <div data-i18n="c1">Sources</div><div>DVF · ANIL · Notaires-Insee · ASPIM</div>
+      <div data-i18n="c2">Mise à jour</div><div id="built">–</div>
+    </div>
+    <span class="hint" data-i18n="hint">Glisser pour faire tourner la maquette</span>
+  </div>
+</header>
+<div class="ticker" role="region" aria-label="Indicateurs" data-i18n-aria="tick_a"><div class="track" id="tick"></div></div>
+
+<!-- MARCHÉ -->
+<section id="marche">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2 data-i18n="m_t">Prix des logements et taux depuis 2000</h2>
+        <p class="lead" id="m_l"></p>
+      </div>
+      <div class="seg" role="group" aria-label="Période" id="range">
+        <button type="button" data-r="5" aria-pressed="false" data-i18n="r5">5 ans</button>
+        <button type="button" data-r="10" aria-pressed="false" data-i18n="r10">10 ans</button>
+        <button type="button" data-r="20" aria-pressed="false" data-i18n="r20">20 ans</button>
+        <button type="button" data-r="99" aria-pressed="true" data-i18n="rmax">Tout</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ctitle"><span data-i18n="lg1">Indice des prix des logements anciens, France métropolitaine (2015 = 100)</span><span class="toggles" id="mtog"></span></div>
+      <div class="cwrap"><svg class="chart" id="chIpla" role="img" aria-label="Indice des prix des logements anciens"></svg><div class="ctip" id="mtip"></div></div>
+      <div class="ctitle sep"><span data-i18n="lg2">Taux annuels moyens (%)</span><span class="toggles" id="rleg"></span></div>
+      <svg class="chart mini" id="chOat" role="img" aria-label="Taux OAT 10 ans, Livret A et crédit habitat"></svg>
+      <p class="src" data-i18n="m_src">Sources : Insee (idbank 010567059), OCDE via FRED, Banque de France. Survolez les graphiques pour lire les valeurs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VILLES -->
+<section id="villes">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2 data-i18n="v_t">Prix, loyers et rendement brut par ville</h2>
+        <p class="lead" data-i18n="v_l">Prix : ventes DVF des 12 derniers mois (appartements). Loyers : carte des loyers 2025 de l'ANIL. Faites tourner la carte ; un clic sur une ville l'ouvre dans le simulateur.</p>
+      </div>
+    </div>
+    <div class="cities">
+      <div class="mapbox">
+        <div class="mapin">
+          <canvas id="map" role="img" aria-label="Carte des rendements bruts par ville"></canvas>
+          <div class="maptag" id="tip"></div>
+          <div class="mapkey"><span><span class="hcote"></span><span data-i18n="k_h">hauteur = rendement brut</span></span><span><span data-i18n="k_c">teinte = prix au m²</span><span class="ramp"></span></span></div>
+        </div>
+      </div>
+      <div class="tablebox">
+        <table class="rank">
+          <caption class="sr" data-i18n="cap">Classement des 20 villes</caption>
+          <thead><tr>
+            <th scope="col" class="rk">#</th>
+            <th scope="col" data-k="name"><button type="button" data-i18n="t_city">Ville</button></th>
+            <th scope="col" class="r" data-k="price"><button type="button" data-i18n="t_price">Prix €/m²</button></th>
+            <th scope="col" class="r hide-s" data-k="rent"><button type="button" data-i18n="t_rent">Loyer €/m²</button></th>
+            <th scope="col" data-k="gross" aria-sort="descending"><button type="button" data-i18n="t_gross">Rendement brut</button></th>
+            <th scope="col" class="r hide-s" data-k="chg"><button type="button" data-i18n="t_chg">Évol. 4 ans</button></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="tnote" data-i18n="rk_n">Loyers d'annonce charges comprises. DVF ne couvre pas l'Alsace-Moselle (Strasbourg absente).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULATEUR -->
+<section id="simulateur">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2 data-i18n="sm_t">Simulateur d'investissement locatif</h2>
+        <p class="lead" data-i18n="sm_l">Prix et loyer pré-remplis à partir des données publiques de la ville choisie ; tous les paramètres sont modifiables.</p>
+      </div>
+    </div>
+    <div class="sim">
+      <form class="form panel" id="simf" novalidate>
+        <fieldset>
+          <legend data-i18n="fs1">Le bien</legend>
+          <div class="two">
+            <div class="f"><label for="city" data-i18n="i_city">Ville</label><select id="city"></select></div>
+            <div class="f"><label for="surf"><span data-i18n="i_surf">Surface</span><output id="o_surf">45 m²</output></label><input type="range" id="surf" min="15" max="120" step="1" value="45"></div>
+          </div>
+          <div class="two">
+            <div class="f"><label for="price" data-i18n="i_price">Prix d'achat (€)</label><input type="text" id="price" inputmode="numeric" autocomplete="off"></div>
+            <div class="f"><label for="rent" data-i18n="i_rent">Loyer mensuel (€)</label><input type="number" id="rent" min="0" step="10" inputmode="numeric"></div>
+          </div>
+          <div class="f"><span class="lbl" id="dpeL" data-i18n="i_dpe">Étiquette DPE</span>
+            <div class="dpe" id="dpe" role="group" aria-labelledby="dpeL"></div>
+          </div>
+          <div class="f"><label for="works"><span data-i18n="i_works">Travaux de rénovation (€)</span><output id="o_works">0 €</output></label><input type="range" id="works" min="0" max="60000" step="1000" value="0"></div>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="fs2">Le financement</legend>
+          <div class="two">
+            <div class="f"><label for="down"><span data-i18n="i_down">Apport</span><output id="o_down"></output></label><input type="range" id="down" min="0" max="150000" step="1000" value="40000"></div>
+            <div class="f"><label for="rate"><span data-i18n="i_rate">Taux du crédit</span><output id="o_rate"></output></label><input type="range" id="rate" min="1" max="6" step="0.01" value="3.21"></div>
+          </div>
+          <div class="two">
+            <div class="f"><label for="years"><span data-i18n="i_years">Durée</span><output id="o_years"></output></label><input type="range" id="years" min="10" max="25" step="1" value="20"></div>
+            <div class="f"><label for="horizon"><span data-i18n="i_hor">Revente après</span><output id="o_hor"></output></label><input type="range" id="horizon" min="5" max="25" step="1" value="15"></div>
+          </div>
+        </fieldset>
+        <details class="more">
+          <summary data-i18n="fs3">Charges et scénario</summary>
+          <div class="two">
+            <div class="f"><label for="charges" data-i18n="i_ch">Charges non récupérables (€/an)</label><input type="number" id="charges" min="0" step="50" value="900"></div>
+            <div class="f"><label for="tax" data-i18n="i_tax">Taxe foncière (€/an)</label><input type="number" id="tax" min="0" step="50" value="900"></div>
+          </div>
+          <div class="two">
+            <div class="f"><label for="vac"><span data-i18n="i_vac">Vacance</span><output id="o_vac"></output></label><input type="range" id="vac" min="0" max="3" step="0.5" value="1"></div>
+            <div class="f"><label for="scen" data-i18n="i_scen">Scénario de prix</label><select id="scen"></select></div>
+          </div>
+        </details>
+        <p class="note" data-i18n="sim_n">Hypothèses : frais d'acquisition 7,5 %, assurance emprunteur 0,30 %/an, loyers +1,5 %/an, frais de revente 5 %. Avant impôts. Outil informatif, pas un conseil en investissement.</p>
+      </form>
+      <div class="out">
+        <dl class="results" aria-live="polite">
+          <div><dt data-i18n="r1">Rendement brut</dt><dd id="r_gross">–</dd></div>
+          <div><dt data-i18n="r2">Rendement net de charges</dt><dd id="r_net">–</dd></div>
+          <div><dt data-i18n="r3">Cash-flow mensuel (an 1)</dt><dd id="r_cf">–</dd></div>
+          <div><dt data-i18n="r4">TRI de l'apport</dt><dd id="r_irr">–</dd></div>
+        </dl>
+        <div class="alert" id="dpeAlert" role="status"></div>
+        <div class="panel">
+          <h3 data-i18n="p1t">Flux de trésorerie annuels</h3>
+          <p class="sub" data-i18n="p1p">Loyers encaissés moins charges et crédit ; la dernière année inclut la revente.</p>
+          <svg class="chart" id="chCF" style="height:220px" role="img" aria-label="Flux annuels"></svg>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="p2t">Distribution du TRI · 2 000 scénarios</h3>
+          <p class="sub" id="mcText"></p>
+          <svg class="chart" id="chMC" style="height:200px" role="img" aria-label="Distribution du TRI"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARER -->
+<section id="comparer">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2 data-i18n="c_t">Immobilier, actions et épargne, 2009-2025</h2>
+        <p class="lead" id="c_l"></p>
+      </div>
+    </div>
+    <div class="split panel">
+      <div>
+        <h3 data-i18n="w_t">Valeur de 10 000 € investis fin 2008</h3>
+        <div class="cwrap"><svg class="chart" id="chCmp" role="img" aria-label="Croissance de 10 000 euros"></svg></div>
+      </div>
+      <div>
+        <table class="data" id="cmpTable"></table>
+        <ul class="ruled" id="cmpIns"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIIC -->
+<section id="siic">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2 data-i18n="q_t">Immobilier direct et foncières cotées (SIIC)</h2>
+        <p class="lead" data-i18n="q_l">Les SIIC (sociétés d'investissement immobilier cotées) sont l'équivalent français des REIT. Trois indices sectoriels, construits à partir de plusieurs foncières cotées, représentent la logistique, les bureaux et les commerces, face à l'immobilier résidentiel détenu en direct.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Période" id="qrange">
+        <button type="button" data-from="2009" aria-pressed="true">2009-2025</button>
+        <button type="button" data-from="2015" aria-pressed="false">2015-2025</button>
+        <button type="button" data-from="2020" aria-pressed="false">2020-2025</button>
+      </div>
+    </div>
+    <div class="split panel">
+      <div>
+        <h3 data-i18n="q_w">Valeur de 10 000 € investis, dividendes réinvestis</h3>
+        <div class="cwrap"><svg class="chart" id="chQ" role="img" aria-label="Croissance de 10 000 euros, immobilier direct et SIIC"></svg></div>
+        <div class="toggles" id="qLeg"></div>
+      </div>
+      <div>
+        <table class="data" id="qTable"></table>
+        <ul class="ruled" id="qFacts"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DPE -->
+<section id="esg">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2 data-i18n="e_t">DPE : interdictions de louer et valeur verte</h2>
+      </div>
+    </div>
+    <div class="esg panel">
+      <div class="esg-a">
+        <h3 data-i18n="e1t">Parc par étiquette</h3>
+        <p class="sub" data-i18n="e1p">Résidences principales au 1er janvier 2025 (SDES / ONRE).</p>
+        <div class="stack" id="stack"></div>
+        <div class="stackl"><span data-i18n="e1a">Économe</span><span id="passoires"></span><span data-i18n="e1b">Énergivore</span></div>
+      </div>
+      <div class="esg-b">
+        <h3 data-i18n="e2t">Calendrier de décence énergétique</h3>
+        <p class="sub" data-i18n="e2p">Loi Climat et résilience : logements interdits à la location (nouveaux baux et renouvellements). Statut au 3 décembre 2026.</p>
+        <svg class="chain" id="tl" role="img" aria-label="Calendrier : G+ en 2023, G en 2025, F en 2028, E en 2034"></svg>
+      </div>
+      <div class="esg-c">
+        <h3 data-i18n="e3t">Écart de prix par rapport à un logement classé D</h3>
+        <p class="sub" data-i18n="e3p">Ventes 2024, Notaires de France.</p>
+        <div class="gv" id="gv"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTHODE -->
+<section id="methode">
+  <div class="wrap">
+    <div class="shead"><div><h2 data-i18n="me_t">Méthode et sources</h2></div></div>
+    <div class="method">
+      <div><h3 data-i18n="me1">Rendements</h3><p data-i18n="me1p">Brut = loyer × 12 / prix. Net = (loyer encaissé − charges − taxe foncière) / (prix × 1,075 + travaux).</p><code>net = (L·12·(12−v)/12 − C − T) / (P·(1+f) + W)</code></div>
+      <div><h3 data-i18n="me2">Crédit et TRI</h3><p data-i18n="me2p">Mensualité d'un prêt amortissable ; TRI de l'apport par dichotomie sur les flux annuels, revente nette du capital restant dû.</p><code>m = K·r / (1 − (1+r)^−n)   ;   Σ CFₜ/(1+TRI)ᵗ = 0</code></div>
+      <div><h3 data-i18n="me3">Risque</h3><p data-i18n="me3p">Volatilité = écart-type des rendements annuels ; Sharpe calculé contre le Livret A ; Monte Carlo sur la croissance des prix calibrée sur l'indice Notaires-Insee.</p><code id="mcCode">gₜ ~ N(μ, σ)</code></div>
+    </div>
+    <h3 class="srch" data-i18n="src_t">Sources</h3>
+    <ol class="sources" id="sources"></ol>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="wrap about">
+    <h2 data-i18n="a_t">À propos</h2>
+    <div>
+      <p data-i18n="a_p">Un projet personnel de Nizam Abina, étudiant en finance : collecte de données publiques, modélisation en Python et restitution interactive, appliquées au marché immobilier français.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Nizamabn" rel="me noopener"><span class="ic" data-ic="code"></span><span data-i18n="a_gh">Code source (GitHub)</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/nizam-abina" rel="me noopener"><span class="ic" data-ic="user"></span><span data-i18n="a_li">LinkedIn</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="f1">Données publiques, licence ouverte. Outil informatif : pas un conseil en investissement.</span>
+    <span id="built2"></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="app.js?v=20261217184323"></script>
+</body>
+</html>
